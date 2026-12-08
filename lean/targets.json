@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-204301-E8DC-kimberling-moses-conjecture-8-nonlinear-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ be strictly increasing sequences whose ranges partition the positive integers. Suppose that $b(0)=1$ and\n$$\na(n)=b(2n)+b(4n)+1 \\qquad (n\\ge 0).\n$$\nLet $r:\\mathbb{N}_0\\to\\mathbb{N}_0$ be the increasing enumeration of $\\{n\\ge0:a(n)=7n+4\\}$. Its first terms are $(1,5,7,10,13,14,17,19,23,25,28,32,34,37,41,44,46,47,49,50,\\ldots)$, starting with $r(0)=1$.\n\nConjecture 8's first assertion is that $r$ is not linearly recurrent. There is no integer $d\\ge1$ and no tuple of constant rational coefficients $c_0,\\ldots,c_{d-1}$ such that\n$$\nr(k+d)=\\sum_{j=0}^{d-1}c_j\\,r(k+j)\\qquad\\text{for every }k\\ge0.\n$$",
+          "title": "Kimberling–Moses Conjecture 8 on the absence of a linear recurrence for the offset-one index sequence",
+          "value": "The offset-one complementary equation uses fixed index multiples and a fixed shift. This conjecture asks whether the positions that choose the upper of its two possible block values can be generated from finitely many previous positions by a constant-coefficient linear rule."
+        },
+        "zh": {
+          "statement": "设 $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ 是严格递增的数列，其值域恰好把正整数分成两个互不相交的集合。设 $b(0)=1$，并且\n$$\na(n)=b(2n)+b(4n)+1 \\qquad (n\\ge 0).\n$$\n令 $r:\\mathbb{N}_0\\to\\mathbb{N}_0$ 按递增顺序枚举集合 $\\{n\\ge0:a(n)=7n+4\\}$。它从 $r(0)=1$ 开始，前若干项为 $(1,5,7,10,13,14,17,19,23,25,28,32,34,37,41,44,46,47,49,50,\\ldots)$。\n\n猜想 8 的第一项断言是 $r$ 不满足线性递推。也就是说，不存在整数 $d\\ge1$ 和一组固定的有理数系数 $c_0,\\ldots,c_{d-1}$，使得\n$$\nr(k+d)=\\sum_{j=0}^{d-1}c_j\\,r(k+j)\\qquad\\text{对每个 }k\\ge0\\text{ 都成立。}\n$$",
+          "title": "Kimberling–Moses 猜想 8：偏移 1 的索引数列不满足线性递推",
+          "value": "偏移 1 的互补方程使用固定的索引倍数与常数偏移。猜想问的是，在两种可能分块取值中取上值的那些位置，能否由有限个前项通过固定系数的线性规则生成。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§4, printed p. 9, Conjecture 8, first assertion: “The sequence r is not linearly recurrent”; definition and initial terms in (10).",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses posed the nonrecurrence assertion. Ilya Bogdanov gave the offset-one bounds in his 2019 MathOverflow answer to the offset-comparison question. The paper uses those bounds in Theorem 7.",
+        "revision": "ac377bcfdfd4b00c416c6e64313c85c62ae4a436",
+        "sha256": "fa3ce9f089ad3ad6dbcc7534f25daf9d4ea4e5d95d6684aaae9433932038acd5"
+      },
+      "state": "preparing",
+      "target_digest": "c7a002579f0b2de87b23b54a16a60c8f1ffb8ff53b921c07047d3bdb51ae4ce0"
+    }
+  }
 }
