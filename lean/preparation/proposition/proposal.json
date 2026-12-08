@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ be strictly increasing sequences whose ranges partition the positive integers.",
+      "id": "strictly-increasing-complementary-sequences",
+      "lean_fragment": "  a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ n, 0 < a n\n  b_pos : ∀ n, 0 < b n\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → x ∈ Set.range a ∪ Set.range b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $b(0)=1$ and\n$$\na(n)=b(2n)+b(4n)+1 \\qquad (n\\ge 0).\n$$",
+      "id": "offset-one-initial-value-and-equation",
+      "lean_fragment": "  b_zero : b 0 = 1\n  equation : ∀ n, a n = b (2 * n) + b (4 * n) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r:\\mathbb{N}_0\\to\\mathbb{N}_0$ be the increasing enumeration of $\\{n\\ge0:a(n)=7n+4\\}$.",
+      "id": "upper-value-index-enumeration",
+      "lean_fragment": "  StrictMono r ∧ Set.range r = {n | a n = 7 * n + 4}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 8's first assertion is that $r$ is not linearly recurrent. There is no integer $d\\ge1$ and no tuple of constant rational coefficients $c_0,\\ldots,c_{d-1}$ such that\n$$\nr(k+d)=\\sum_{j=0}^{d-1}c_j\\,r(k+j)\\qquad\\text{for every }k\\ge0.\n$$",
+      "id": "absence-of-a-positive-order-constant-coefficient-recurrence",
+      "lean_fragment": "    ¬ ∃ recurrence : LinearRecurrence ℚ,\n      0 < recurrence.order ∧ recurrence.IsSolution (fun n => (r n : ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac377bcfdfd4b00c416c6e64313c85c62ae4a436",
+  "reading": {
+    "en": {
+      "contribution": "The formal target excludes every positive-order constant-coefficient linear recurrence for the increasing sequence of all upper-branch indices.",
+      "credit": "Clark Kimberling and Peter J. C. Moses posed the assertion in Conjecture 8 on p. 9 of their 2021 article. Theorem 7 credits Ilya Bogdanov’s 2019 derivation of the offset-one bounds.",
+      "motivation": "The offset-one first sequence can take either of two values within each block. The paper lists the indices that attain the upper value and asks about the structure of this index sequence.",
+      "statement": "Let $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ be strictly increasing sequences whose ranges partition the positive integers. Suppose that $b(0)=1$ and\n$$\na(n)=b(2n)+b(4n)+1 \\qquad (n\\ge 0).\n$$\nLet $r:\\mathbb{N}_0\\to\\mathbb{N}_0$ be the increasing enumeration of $\\{n\\ge0:a(n)=7n+4\\}$. Its first terms are $(1,5,7,10,13,14,17,19,23,25,28,32,34,37,41,44,46,47,49,50,\\ldots)$, starting with $r(0)=1$.\n\nConjecture 8's first assertion is that $r$ is not linearly recurrent. There is no integer $d\\ge1$ and no tuple of constant rational coefficients $c_0,\\ldots,c_{d-1}$ such that\n$$\nr(k+d)=\\sum_{j=0}^{d-1}c_j\\,r(k+j)\\qquad\\text{for every }k\\ge0.\n$$",
+      "title": "Kimberling–Moses Conjecture 8 on the absence of a linear recurrence for the offset-one index sequence"
+    },
+    "zh": {
+      "contribution": "形式化目标题断言，按递增顺序枚举全部取上值下标所得的数列不满足任何有限正阶的常系数线性递推。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 在 2021 年论文第 9 页的猜想 8 中提出这项断言。定理 7 援引 Ilya Bogdanov 于 2019 年给出的偏移 1 的界。",
+      "motivation": "偏移 1 的首个数列在每个分块中有两个可能取值。论文列出取上值的下标，并考察这些下标组成的数列。",
+      "statement": "设 $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ 是严格递增的数列，其值域恰好把正整数分成两个互不相交的集合。设 $b(0)=1$，并且\n$$\na(n)=b(2n)+b(4n)+1 \\qquad (n\\ge 0).\n$$\n令 $r:\\mathbb{N}_0\\to\\mathbb{N}_0$ 按递增顺序枚举集合 $\\{n\\ge0:a(n)=7n+4\\}$。它从 $r(0)=1$ 开始，前若干项为 $(1,5,7,10,13,14,17,19,23,25,28,32,34,37,41,44,46,47,49,50,\\ldots)$。\n\n猜想 8 的第一项断言是 $r$ 不满足线性递推。也就是说，不存在整数 $d\\ge1$ 和一组固定的有理数系数 $c_0,\\ldots,c_{d-1}$，使得\n$$\nr(k+d)=\\sum_{j=0}^{d-1}c_j\\,r(k+j)\\qquad\\text{对每个 }k\\ge0\\text{ 都成立。}\n$$",
+      "title": "Kimberling–Moses 猜想 8：偏移 1 的索引数列不满足线性递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-204301-E8DC-kimberling-moses-conjecture-8-nonlinear-recurrence",
+  "review_scope": {
+    "boundary_cases": "The offset forces a(0)=3. The index set begins at 1 and its enumeration at r(0)=1.",
+    "correspondence": {
+      "conclusion": "No rational constant-coefficient homogeneous linear recurrence of finite positive order holds for r.",
+      "correspondence": "The structure expresses the domain, partition, seeds and equation from §1 and Theorem 7. The range equality expresses (10). The Lean recurrence expands to the displayed formula in the frozen manuscript.",
+      "definitions": "a and b enumerate two complementary subsets of the positive integers. r enumerates the nonnegative indices n with a(n) = 7n + 4.",
+      "hypotheses": "a and b are strictly increasing. The offset-one equation holds at every nonnegative index and b(0) = 1. r is strictly increasing and has exactly the specified range.",
+      "reviewer": "site-review-70kQ8VOW3lyLiy_faD77alndGOzUpz75tgO6-2skt4I",
+      "scope": "This target covers the first assertion of Conjecture 8. The separate difference-set clause and the offset comparisons in the following examples have their own scope.",
+      "source_statement": "Conjecture 8 on printed p. 9 says “The sequence r is not linearly recurrent”. The immediately preceding equation (10) defines and lists r."
+    },
+    "dependencies": "Journal of Integer Sequences 24 (2021), Article 21.3.3, §1 and §4, Theorem 7 and (10). Lean uses Mathlib LinearRecurrence and the rational field.",
+    "domains": "All indices and the order lie in the nonnegative integers, with positive order. Sequence values of a and b are positive integers. The recurrence views the values of r in the rational numbers.",
+    "nonvacuity": "The greedy complementary construction is total and forced. Theorem 7 and the seven-integer block calculation imply that all indices 9q+1 qualify, so r exists and is unique.",
+    "preparer": "site-publication-ac377bcfdfd4b00c416c6e64313c85c62ae4a436",
+    "reviewer": "site-review-70kQ8VOW3lyLiy_faD77alndGOzUpz75tgO6-2skt4I",
+    "source_sha256": "fa3ce9f089ad3ad6dbcc7534f25daf9d4ea4e5d95d6684aaae9433932038acd5",
+    "target_digest": "c7a002579f0b2de87b23b54a16a60c8f1ffb8ff53b921c07047d3bdb51ae4ce0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§4, printed p. 9, Conjecture 8, first assertion: “The sequence r is not linearly recurrent”; definition and initial terms in (10).",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses posed the nonrecurrence assertion. Ilya Bogdanov gave the offset-one bounds in his 2019 MathOverflow answer to the offset-comparison question. The paper uses those bounds in Theorem 7.",
+    "revision": "ac377bcfdfd4b00c416c6e64313c85c62ae4a436",
+    "sha256": "fa3ce9f089ad3ad6dbcc7534f25daf9d4ea4e5d95d6684aaae9433932038acd5"
+  },
+  "source_digest": "fa3ce9f089ad3ad6dbcc7534f25daf9d4ea4e5d95d6684aaae9433932038acd5",
+  "sources": {
+    "README.md": {
+      "sha256": "fa3ce9f089ad3ad6dbcc7534f25daf9d4ea4e5d95d6684aaae9433932038acd5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.LinearRecurrence\nimport Mathlib.Algebra.Field.Rat\n\n/-- At offset 1, the increasing ranges of `a` and `b` partition the positive integers. -/\nstructure KimberlingMosesConjecture8.OffsetOneSolution (a b : ℕ → ℕ) : Prop where\n  a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ n, 0 < a n\n  b_pos : ∀ n, 0 < b n\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → x ∈ Set.range a ∪ Set.range b\n  b_zero : b 0 = 1\n  equation : ∀ n, a n = b (2 * n) + b (4 * n) + 1\n\n/-- `r` lists exactly the indices where `a` takes the upper value in Theorem 7. -/\ndef KimberlingMosesConjecture8.IsIndexEnumeration (a r : ℕ → ℕ) : Prop :=\n  StrictMono r ∧ Set.range r = {n | a n = 7 * n + 4}\n\n/-- Kimberling–Moses Conjecture 8, §4, p. 9, first assertion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b r : ℕ → ℕ,\n    KimberlingMosesConjecture8.OffsetOneSolution a b →\n    KimberlingMosesConjecture8.IsIndexEnumeration a r →\n    ¬ ∃ recurrence : LinearRecurrence ℚ,\n      0 < recurrence.order ∧ recurrence.IsSolution (fun n => (r n : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "c7a002579f0b2de87b23b54a16a60c8f1ffb8ff53b921c07047d3bdb51ae4ce0"
+  },
+  "target_id": "proposition"
+}
