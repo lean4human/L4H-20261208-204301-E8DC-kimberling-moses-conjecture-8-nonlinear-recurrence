@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is included for both sequences. Value zero is excluded from both ranges.",
+      "clause": "strictly-increasing-complementary-sequences",
+      "conclusion": "These fields recover the complementary pair used in §1 and Theorem 7.",
+      "definitions": "StrictMono encodes strict increase. The two positivity fields, disjointness and coverage express the partition of the positive integers.",
+      "dependencies": "§1, printed p. 2, gives the complement convention. §4, printed p. 8, gives the specialized equation.",
+      "hypotheses": "The solution hypothesis also includes the offset-one equation and b(0) = 1.",
+      "nonvacuity": "Start with a(0) = 3 and b(0) = 1. Append the four least unused positive integers to b at each positive step n before computing a(n). Each step covers the least unused integer.",
+      "quantifiers": "Both sequences have all nonnegative integer indices. Positivity and disjointness hold at every index or pair of indices, and coverage holds at every positive integer.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses define the complementary sequences in their 2021 journal article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the equation yields a(0) = 1 + 1 + 1 = 3.",
+      "clause": "offset-one-initial-value-and-equation",
+      "conclusion": "The equation is precisely the specialization stated in Theorem 7.",
+      "definitions": "The two advanced subscripts are 2n and 4n. The additive offset is one.",
+      "dependencies": "Theorem 7 on pp. 8–9, the offset-one row of Table 3 on p. 9 and the general greedy program on p. 18 with c = 1.",
+      "hypotheses": "The preceding complementary pair hypothesis supplies positive integer values and strict monotonicity.",
+      "nonvacuity": "The greedy construction gives a total pair. In any such pair, all a(j) for j ≥ n exceed b(4n). Therefore b(4n−3), …, b(4n) are the four least unused positive integers after the prefix through step n−1. This forces the same pair inductively.",
+      "quantifiers": "The equation holds at each nonnegative integer n.",
+      "scope_and_credit": "Kimberling and Moses state the offset-one equation. Their proof of the offset-one bounds refers to Ilya Bogdanov’s 2019 MathOverflow answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 0 of a does not qualify since a(0) = 3. The first qualifying index is 1 and r(0) = 1.",
+      "clause": "upper-value-index-enumeration",
+      "conclusion": "Strict increase and exact range give the increasing enumeration in equation (10).",
+      "definitions": "The values of r are indices of a. The upper case of Theorem 7 is a(n) = 7n + 4.",
+      "dependencies": "Theorem 7, equation (8), equation (10) and Table 3. Two independent constructions reproduce all twenty listed terms.",
+      "hypotheses": "The strictly increasing complementary solution has offset one.",
+      "nonvacuity": "Write a(n) = 7n + 3 + x(n) with x(n) in {0,1}. Theorem 7 gives x(3q)=0. Counting the six complementary entries in each seven-integer block and substituting in the offset-one equation gives x(3q+1)=1−x(q). Hence x(9q+1)=1 for all q and the set has a total increasing enumeration.",
+      "quantifiers": "r has every nonnegative integer index. Range equality requires every qualifying n to occur and every term of r to qualify.",
+      "scope_and_credit": "Kimberling and Moses introduce r on printed p. 9. Example 10 records the same prefix as T(1,0) when comparing offsets one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is excluded explicitly. A recurrence valid from index N yields one valid from zero by increasing its order by N and padding its coefficient tuple with N initial zeros.",
+      "clause": "absence-of-a-positive-order-constant-coefficient-recurrence",
+      "conclusion": "The frozen proposition is the nonrecurrence assertion for that enumeration.",
+      "definitions": "Mathlib LinearRecurrence.IsSolution is the homogeneous constant-coefficient formula at each index, with the same order and coefficients throughout.",
+      "dependencies": "Conjecture 8, first sentence on printed p. 9, and the pinned Mathlib LinearRecurrence declaration. For fixed order the rational augmented rows span a finite-dimensional rational space. Real or complex consistency of the full system gives rational consistency by elimination on a finite basis of those rows.",
+      "hypotheses": "The outer universal quantifiers supply a complementary pair at offset one and its complete upper-branch index enumeration.",
+      "nonvacuity": "The complementary pair is unique by the greedy construction. The indices 9q+1 extend without bound, so the total enumeration quantified in the proposition exists.",
+      "quantifiers": "The negation excludes every finite positive order and every fixed rational coefficient tuple satisfying the equality at all k ≥ 0.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses pose this assertion in the 2021 journal version. The adjacent difference-set equality is a separate assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a5ed27eab2d7911be0d02e200aab1d42f2272db2db393732e74ed9697ca8ae7",
+  "repository": "lean4human/L4H-20261208-204301-E8DC-kimberling-moses-conjecture-8-nonlinear-recurrence",
+  "reviewer_operation": "site-review-70kQ8VOW3lyLiy_faD77alndGOzUpz75tgO6-2skt4I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first assertion uses the increasing list of precisely the indices where the offset-one complementary solution takes the upper value of Theorem 7. The frozen manuscript and target preserve the positive-value partition, seed, equation, increasing enumeration and unbounded recurrence quantifier. The verified twenty initial indices are consequences of those definitions. Rational coefficients capture existence of a recurrence over the real or complex numbers by finite-dimensional rational elimination. The later difference-set assertion has its own conclusion. The origin records the authors and verified 2021 source year separately from Bogdanov’s supporting 2019 calculation.",
+  "source_digest": "fa3ce9f089ad3ad6dbcc7534f25daf9d4ea4e5d95d6684aaae9433932038acd5",
+  "target_id": "proposition"
+}

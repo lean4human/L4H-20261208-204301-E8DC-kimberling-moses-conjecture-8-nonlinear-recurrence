@@ -24,6 +24,30 @@
           "value": "偏移 1 的互补方程使用固定的索引倍数与常数偏移。猜想问的是，在两种可能分块取值中取上值的那些位置，能否由有限个前项通过固定系数的线性规则生成。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset forces a(0)=3. The index set begins at 1 and its enumeration at r(0)=1.",
+        "correspondence": {
+          "conclusion": "No rational constant-coefficient homogeneous linear recurrence of finite positive order holds for r.",
+          "correspondence": "The structure expresses the domain, partition, seeds and equation from §1 and Theorem 7. The range equality expresses (10). The Lean recurrence expands to the displayed formula in the frozen manuscript.",
+          "definitions": "a and b enumerate two complementary subsets of the positive integers. r enumerates the nonnegative indices n with a(n) = 7n + 4.",
+          "hypotheses": "a and b are strictly increasing. The offset-one equation holds at every nonnegative index and b(0) = 1. r is strictly increasing and has exactly the specified range.",
+          "reviewer": "site-review-70kQ8VOW3lyLiy_faD77alndGOzUpz75tgO6-2skt4I",
+          "scope": "This target covers the first assertion of Conjecture 8. The separate difference-set clause and the offset comparisons in the following examples have their own scope.",
+          "source_statement": "Conjecture 8 on printed p. 9 says “The sequence r is not linearly recurrent”. The immediately preceding equation (10) defines and lists r."
+        },
+        "dependencies": "Journal of Integer Sequences 24 (2021), Article 21.3.3, §1 and §4, Theorem 7 and (10). Lean uses Mathlib LinearRecurrence and the rational field.",
+        "domains": "All indices and the order lie in the nonnegative integers, with positive order. Sequence values of a and b are positive integers. The recurrence views the values of r in the rational numbers.",
+        "evidence": {
+          "audit_sha256": "d235a53afa8e9bc3c5b435ece06def214cc7d51ddda8cbfa0eb78562ba6f28a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a5ed27eab2d7911be0d02e200aab1d42f2272db2db393732e74ed9697ca8ae7"
+        },
+        "nonvacuity": "The greedy complementary construction is total and forced. Theorem 7 and the seven-integer block calculation imply that all indices 9q+1 qualify, so r exists and is unique.",
+        "preparer": "site-publication-ac377bcfdfd4b00c416c6e64313c85c62ae4a436",
+        "reviewer": "site-review-70kQ8VOW3lyLiy_faD77alndGOzUpz75tgO6-2skt4I",
+        "source_sha256": "fa3ce9f089ad3ad6dbcc7534f25daf9d4ea4e5d95d6684aaae9433932038acd5",
+        "target_digest": "c7a002579f0b2de87b23b54a16a60c8f1ffb8ff53b921c07047d3bdb51ae4ce0"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "ac377bcfdfd4b00c416c6e64313c85c62ae4a436",
         "sha256": "fa3ce9f089ad3ad6dbcc7534f25daf9d4ea4e5d95d6684aaae9433932038acd5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c7a002579f0b2de87b23b54a16a60c8f1ffb8ff53b921c07047d3bdb51ae4ce0"
     }
   }
